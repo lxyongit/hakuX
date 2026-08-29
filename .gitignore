@@ -28,3 +28,4 @@ build.log
 /xemu.iconset/
 /android
 /thirdparty
+/xemu-ccache
