@@ -50,3 +50,12 @@ profile-out-*/
 
 # Shared build/device lock between sessions (not versioned)
 /.device.lock
+/dist
+/macos-libs
+/macos-pkgs
+/roms
+/subprojects
+/thirdparty
+/xemu.iconset
+/tests
+GNUmakefile
