@@ -393,6 +393,7 @@ void nc_kernel_set_video(int64_t flags, int av_pack);
  * 7 Korean, 8 Chinese (traditional), 9 Portuguese. Before the title starts;
  * any other value keeps the stored one. */
 void nc_kernel_set_language(int language);
+void nc_kernel_set_region(int region);
 
 /* The console's clock and time zone, before the title starts. ke.c: its
  * time at boot is the phone's (CLOCK_REALTIME) moved by offset_ms, the

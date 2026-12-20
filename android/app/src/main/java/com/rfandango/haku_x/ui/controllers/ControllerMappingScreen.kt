@@ -312,7 +312,7 @@ fun ControllerMappingScreen(deviceId: Int, onBack: () -> Unit) {
 private fun LabeledSlider(title: String, value: Float, range: ClosedFloatingPointRange<Float>, onDone: (Float) -> Unit) {
   var v by remember(value) { mutableStateOf(value) }
   Column(Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
-    Text("$title: %.2f".format(v), style = MaterialTheme.typography.bodyMedium)
+    Text(stringResource(R.string.controllers_axis_value, title, v), style = MaterialTheme.typography.bodyMedium)
     Slider(
       value = v,
       onValueChange = { v = it },

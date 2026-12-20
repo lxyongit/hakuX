@@ -194,7 +194,7 @@ fun SettingsScreen(
       ListItem(
         headlineContent = { Text(stringResource(R.string.settings_aspect)) },
         supportingContent = {
-          Text(stringResource(aspectLabel(aspect)) + ". " + stringResource(R.string.settings_applies_next_start))
+          Text(settingDescription(stringResource(aspectLabel(aspect)), stringResource(R.string.settings_applies_next_start)))
         },
         modifier = Modifier.clickable { aspectDialog = true },
       )
@@ -230,14 +230,14 @@ fun SettingsScreen(
         headlineContent = { Text(stringResource(R.string.settings_language)) },
         supportingContent = {
           Text(
-            languageLabel(language) + ". " + stringResource(R.string.settings_language_desc)
+            settingDescription(languageLabel(language), stringResource(R.string.settings_language_desc))
           )
         },
         modifier = Modifier.clickable { languageDialog = true },
       )
       ListItem(
         headlineContent = { Text(stringResource(R.string.settings_clock)) },
-        supportingContent = { Text(clockLabel(clockOffset) + ". " + stringResource(R.string.settings_clock_desc)) },
+        supportingContent = { Text(settingDescription(clockLabel(clockOffset), stringResource(R.string.settings_clock_desc))) },
         modifier = Modifier.clickable { clockDialog = true },
       )
       if (BuildConfig.DEBUG) {
@@ -294,8 +294,8 @@ fun SettingsScreen(
         headlineContent = { Text(stringResource(R.string.settings_scale)) },
         supportingContent = {
           Text(
-            stringResource(R.string.settings_scale_value, scale) + ". " +
-              stringResource(R.string.settings_applies_next_start)
+            settingDescription(stringResource(R.string.settings_scale_value, scale),
+              stringResource(R.string.settings_applies_next_start))
           )
         },
         modifier = Modifier.clickable { scaleDialog = true },
@@ -311,8 +311,8 @@ fun SettingsScreen(
         headlineContent = { Text(stringResource(R.string.settings_upscale)) },
         supportingContent = {
           Text(
-            stringResource(upscaleLabel(upscale)) + ". " + stringResource(R.string.settings_upscale_desc) + " " +
-              stringResource(R.string.settings_applies_next_start)
+            settingDescription(stringResource(upscaleLabel(upscale)),
+              stringResource(R.string.settings_upscale_desc) + " " + stringResource(R.string.settings_applies_next_start))
           )
         },
         modifier = Modifier.clickable { upscaleDialog = true },
@@ -590,3 +590,8 @@ private fun driverLabel(context: android.content.Context): String {
   val name = d.name ?: context.getString(R.string.settings_gpu_driver_custom)
   return d.driverVersion?.let { context.getString(R.string.settings_gpu_driver_active_version, name, it) } ?: name
 }
+
+/** Let each locale choose how a setting value joins its explanation. */
+@Composable
+internal fun settingDescription(value: String, explanation: String) =
+  stringResource(R.string.setting_value_description, value, explanation)

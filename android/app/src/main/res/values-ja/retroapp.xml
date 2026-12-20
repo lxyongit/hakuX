@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="retro_permission">Xbox システムを初期化するには、共有ストレージへのアクセスを許可してください。</string>
+  <string name="retro_downloading">Xbox システムファイルをダウンロード中…</string>
+  <string name="retro_download_progress">Xbox システムファイルをダウンロード中：%1$d%%</string>
+  <string name="retro_initializing">Xbox システムを初期化中…</string>
+  <string name="retro_init_failed">初期化に失敗しました：%1$s</string>
+  <string name="retro_retry">再試行</string>
+  <string name="retro_gpu_failed">GPU ドライバーをインストールできませんでした。現在のドライバーを引き続き使用します。</string>
+  <string name="retro_gpu_installed">GPU ドライバーをインストールしました。</string>
+</resources>

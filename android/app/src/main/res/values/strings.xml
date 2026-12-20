@@ -198,9 +198,9 @@
   <string name="settings_upscale_bilinear">Bilinear</string>
   <string name="settings_upscale_sgsr">Snapdragon GSR (sharper edges)</string>
   <string name="settings_section_console">Console</string>
-  <string name="settings_language">Language</string>
-  <string name="settings_language_desc">Games show their text and speech in it where they have it; the others keep their own. Takes effect at the next game start.</string>
-  <string name="settings_language_auto">Auto: the phone\'s (%1$s)</string>
+  <string name="settings_language">Console language</string>
+  <string name="settings_language_desc">Sets the emulated Xbox language. Games use it for text and audio when supported. Takes effect the next time you start a game.</string>
+  <string name="settings_language_auto">Use device language (%1$s)</string>
   <string name="settings_console_timing">Console drive timing</string>
   <string name="settings_console_timing_desc">Disc and hard disk reads take time, a quarter of the console\'s at its fastest, so a game\'s other threads run while it loads, as games expect (off, some can freeze: Morrowind leaving a building). Loads are slower.</string>
   <string name="settings_section_updates">Updates</string>
@@ -557,4 +557,18 @@
   <string name="xinput_ls_y">Left stick, vertical</string>
   <string name="xinput_rs_x">Right stick, horizontal</string>
   <string name="xinput_rs_y">Right stick, vertical</string>
+  <string name="fps_overlay_format">FPS: %1$.0f  |  %2$.1f ms avg  /  %3$.1f ms last</string>
+  <string name="fps_overlay_waiting">FPS: --</string>
+  <string name="overlay_control_a">A button</string>
+  <string name="overlay_control_b">B button</string>
+  <string name="overlay_control_x">X button</string>
+  <string name="overlay_control_y">Y button</string>
+  <string name="overlay_control_left_stick">Left stick</string>
+  <string name="overlay_control_right_stick">Right stick</string>
+  <string name="overlay_control_dpad">D-pad</string>
+  <string name="overlay_control_menu">Menu</string>
+  <string name="overlay_control_hidden">%1$s (hidden)</string>
+  <string name="setting_value_description">%1$s. %2$s</string>
+  <string name="controllers_player_assignment">%1$s: %2$s</string>
+  <string name="controllers_axis_value">%1$s: %2$.2f</string>
 </resources>

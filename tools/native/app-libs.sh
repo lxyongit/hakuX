@@ -9,11 +9,23 @@
 set -euo pipefail
 here=$(cd "$(dirname "$0")/../.." && pwd)
 build=${1:-$here/build/native/core}
-ndk=${ANDROID_NDK:-/c/Users/USER/AppData/Local/Android/Sdk/ndk/29.0.14206865}
-# The NDK's strip, from the host's prebuilt directory: the Windows one this
-# script was written on, or the Linux one a Linux build machine has.
+ndk=${ANDROID_NDK:-${ANDROID_NDK_HOME:-}}
+if [ -z "$ndk" ]; then
+  sdk=${ANDROID_SDK_ROOT:-${ANDROID_HOME:-}}
+  if [ -n "$sdk" ]; then
+    ndk="$sdk/ndk/29.0.14206865"
+  elif [ -d "$HOME/Library/Android/sdk/ndk/29.0.14206865" ]; then
+    ndk="$HOME/Library/Android/sdk/ndk/29.0.14206865"
+  elif [ -d "$HOME/Android/Sdk/ndk/29.0.14206865" ]; then
+    ndk="$HOME/Android/Sdk/ndk/29.0.14206865"
+  else
+    echo "app-libs.sh: set ANDROID_NDK to your NDK 29.0.14206865 directory" >&2
+    exit 1
+  fi
+fi
+# Use the NDK's strip for the current host (macOS, Linux or Windows).
 strip=
-for h in linux-x86_64 windows-x86_64; do
+for h in darwin-arm64 darwin-x86_64 linux-x86_64 windows-x86_64; do
   for s in llvm-strip llvm-strip.exe; do
     if [ -x "$ndk/toolchains/llvm/prebuilt/$h/bin/$s" ]; then
       strip="$ndk/toolchains/llvm/prebuilt/$h/bin/$s"
@@ -25,6 +37,12 @@ if [ -z "$strip" ]; then
   echo "app-libs.sh: no llvm-strip under $ndk (set ANDROID_NDK)" >&2
   exit 1
 fi
+for library in "$build/libhakuxcore.so" "$build/sdl3/libSDL3.so"; do
+  if [ ! -s "$library" ]; then
+    echo "app-libs.sh: missing native build output: $library (build hakuxcore first)" >&2
+    exit 1
+  fi
+done
 out="$here/android/app/src/main/jniLibs/arm64-v8a"
 mkdir -p "$out"
 "$strip" -o "$out/libhakuxcore.so" "$build/libhakuxcore.so"

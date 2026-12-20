@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="retro_permission">Xbox 시스템을 초기화하려면 공유 저장소 접근을 허용하세요.</string>
+  <string name="retro_downloading">Xbox 시스템 파일 다운로드 중…</string>
+  <string name="retro_download_progress">Xbox 시스템 파일 다운로드 중: %1$d%%</string>
+  <string name="retro_initializing">Xbox 시스템 초기화 중…</string>
+  <string name="retro_init_failed">초기화 실패: %1$s</string>
+  <string name="retro_retry">다시 시도</string>
+  <string name="retro_gpu_failed">GPU 드라이버를 설치하지 못했습니다. 현재 드라이버를 계속 사용합니다.</string>
+  <string name="retro_gpu_installed">GPU 드라이버를 설치했습니다.</string>
+</resources>

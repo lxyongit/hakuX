@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="retro_permission">Autorisez l’accès au stockage partagé pour initialiser le système Xbox.</string>
+  <string name="retro_downloading">Téléchargement des fichiers système Xbox…</string>
+  <string name="retro_download_progress">Téléchargement des fichiers système Xbox : %1$d %%</string>
+  <string name="retro_initializing">Initialisation du système Xbox…</string>
+  <string name="retro_init_failed">Échec de l’initialisation : %1$s</string>
+  <string name="retro_retry">Réessayer</string>
+  <string name="retro_gpu_failed">Le pilote GPU n’a pas pu être installé. Le pilote actuel reste actif.</string>
+  <string name="retro_gpu_installed">Pilote GPU installé.</string>
+</resources>

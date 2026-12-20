@@ -27,7 +27,7 @@ android {
   ndkVersion = "29.0.14206865"
 
   defaultConfig {
-    applicationId = "com.rfandango.haku_x"
+    applicationId = "com.gzhuaiyun.haku_x"
     minSdk = 28
     targetSdk = 36
 
@@ -61,6 +61,7 @@ android {
       ndk {
         debugSymbolLevel = "NONE"
       }
+      if (hasReleaseKeystore) signingConfig = signingConfigs.getByName("release")
       // A debuggable app is never compiled ahead of time: its Kotlin runs in
       // ART's interpreter until the JIT picks it up. Unshrunk (28 MB of dex),
       // the interpreter's method and field caches kept missing, and the
@@ -98,8 +99,8 @@ android {
   }
 
   compileOptions {
-    sourceCompatibility = JavaVersion.VERSION_21
-    targetCompatibility = JavaVersion.VERSION_21
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
   }
 
   buildFeatures {
@@ -119,6 +120,24 @@ val syncModAssets = tasks.register<Sync>("syncModAssets") {
   into(layout.buildDirectory.dir("generated/modAssets/mods"))
 }
 tasks.named("preBuild") { dependsOn(syncModAssets) }
+
+// Gradle packages prebuilt libraries; it cannot produce a working emulator
+// without the core and the matching SDL3 library from the native build.
+val verifyNativeLibraries = tasks.register("verifyNativeLibraries") {
+  doLast {
+    val nativeDir = file("src/main/jniLibs/arm64-v8a")
+    val missing = listOf("libSDL3.so", "libhakuxcore.so").filter {
+      val library = nativeDir.resolve(it)
+      !library.isFile || library.length() == 0L
+    }
+    check(missing.isEmpty()) {
+      "Missing native libraries: ${missing.joinToString()}. " +
+        "Build the hakuxcore native target first, then run " +
+        "bash tools/native/app-libs.sh from the repository root. See android/README.md."
+    }
+  }
+}
+tasks.named("preBuild") { dependsOn(verifyNativeLibraries) }
 
 dependencies {
   implementation("androidx.core:core-ktx:1.15.0")
@@ -142,6 +161,6 @@ dependencies {
 
 kotlin {
   compilerOptions {
-    jvmTarget.set(JvmTarget.JVM_21)
+    jvmTarget.set(JvmTarget.JVM_17)
   }
 }

@@ -109,7 +109,7 @@ class OverlayEditorBar(
 
   private fun refresh() {
     val sel = controller.selectedControl()
-    title.text = sel?.title ?: context.getString(R.string.overlay_editor_pick)
+    title.text = context.getString(sel?.titleRes ?: R.string.overlay_editor_pick)
     // Size and opacity: the selected control's, or with none selected all of them.
     val scale = controller.scalePercent()
     size.text = when {

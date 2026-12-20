@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="retro_permission">请授予存储访问权限以初始化 Xbox 系统。</string>
+  <string name="retro_downloading">正在下载 Xbox 系统文件…</string>
+  <string name="retro_download_progress">正在下载 Xbox 系统文件：%1$d%%</string>
+  <string name="retro_initializing">正在初始化 Xbox 系统…</string>
+  <string name="retro_init_failed">初始化失败：%1$s</string>
+  <string name="retro_retry">重试</string>
+  <string name="retro_gpu_failed">GPU 驱动安装失败，将使用当前驱动继续。</string>
+  <string name="retro_gpu_installed">GPU 驱动已安装。</string>
+</resources>

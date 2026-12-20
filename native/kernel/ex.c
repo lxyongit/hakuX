@@ -139,6 +139,13 @@ void nc_kernel_set_video(int64_t flags, int av_pack)
 
 /* The app's language (nc_kernel_set_language); 0 keeps the stored one. */
 static int g_language;
+/* A frontend's console region; zero retains the title-based default. */
+static int g_region;
+
+void nc_kernel_set_region(int region)
+{
+    g_region = region == 1 || region == 2 || region == 4 ? region : 0;
+}
 
 void nc_kernel_set_language(int language)
 {
@@ -295,17 +302,17 @@ static void eeprom_reidentify(void)
     eeprom_store();
 }
 
-/* A new console's EEPROM: English, stereo, no parental limits, the region
- * of the first title it runs, an identity of its own but the HD key all
- * have. */
+/* A new console's EEPROM: the frontend's language/region (otherwise English
+ * and the first title's region), stereo, no parental limits and its own identity. */
 static void eeprom_create(NcKernel *k)
 {
-    const bool pal = k->game_region == 4;
+    const uint32_t region = g_region ? (uint32_t)g_region : k->game_region;
+    const bool pal = region == 4;
     memset(g_eeprom, 0, sizeof(g_eeprom));
     memset(g_sec, 0, sizeof(g_sec));
-    nc_wr32(g_sec + 0x2C, k->game_region ? k->game_region : 1);
+    nc_wr32(g_sec + 0x2C, region ? region : 1);
     nc_wr32(g_eeprom + 0x58, pal ? 0x00800300u : 0x00400100u); /* PAL-I / NTSC-M */
-    nc_wr32(g_eeprom + 0x90, 1);                                 /* English */
+    nc_wr32(g_eeprom + 0x90, g_language ? (uint32_t)g_language : 1);
     nc_wr32(g_eeprom + 0xBC, pal ? 2 : 1);                       /* DVD region */
     eeprom_identity(k_legacy_hd_key);
 }
@@ -384,11 +391,10 @@ static uint8_t *eeprom(NcKernel *k)
             eeprom_upgrade();
             eeprom_renew();
         }
-        /* The regions follow the running title (a library mixes NTSC and
-         * PAL discs); the rest stays as stored. A title always sees the
-         * same image. */
-        const bool pal = k->game_region == 4;
-        nc_wr32(g_sec + 0x2C, k->game_region ? k->game_region : 1);
+        /* A frontend's configured console region wins; otherwise follow the title. */
+        const uint32_t region = g_region ? (uint32_t)g_region : k->game_region;
+        const bool pal = region == 4;
+        nc_wr32(g_sec + 0x2C, region ? region : 1);
         if (g_sec_plain) {
             memcpy(g_eeprom + 0x2C, g_sec + 0x2C, 4);
         }

@@ -55,7 +55,7 @@ fun NetworkSettings(prefs: AppPrefs, onInsignia: () -> Unit) {
   ListItem(
     headlineContent = { Text(stringResource(R.string.settings_network_mode)) },
     supportingContent = {
-      Text(stringResource(modeLabel(mode)) + ". " + stringResource(R.string.settings_applies_next_start))
+      Text(settingDescription(stringResource(modeLabel(mode)), stringResource(R.string.settings_applies_next_start)))
     },
     modifier = Modifier.clickable { modeDialog = true },
   )
@@ -63,8 +63,8 @@ fun NetworkSettings(prefs: AppPrefs, onInsignia: () -> Unit) {
     ListItem(
       headlineContent = { Text(stringResource(R.string.settings_network_insignia_dns)) },
       supportingContent = {
-        Text(dns.ifBlank { stringResource(R.string.settings_network_insignia_dns_default, AppPrefs.INSIGNIA_DNS) } +
-          ". " + stringResource(R.string.settings_network_insignia_dns_desc))
+        Text(settingDescription(dns.ifBlank { stringResource(R.string.settings_network_insignia_dns_default, AppPrefs.INSIGNIA_DNS) },
+          stringResource(R.string.settings_network_insignia_dns_desc)))
       },
       modifier = Modifier.clickable { dnsDialog = true },
     )
@@ -73,8 +73,8 @@ fun NetworkSettings(prefs: AppPrefs, onInsignia: () -> Unit) {
     ListItem(
       headlineContent = { Text(stringResource(R.string.settings_network_peers)) },
       supportingContent = {
-        Text(peers.ifBlank { stringResource(R.string.settings_network_peers_none) } + ". " +
-          stringResource(R.string.settings_network_peers_desc))
+        Text(settingDescription(peers.ifBlank { stringResource(R.string.settings_network_peers_none) },
+          stringResource(R.string.settings_network_peers_desc)))
       },
       modifier = Modifier.clickable { peersDialog = true },
     )
@@ -83,8 +83,8 @@ fun NetworkSettings(prefs: AppPrefs, onInsignia: () -> Unit) {
     ListItem(
       headlineContent = { Text(stringResource(R.string.settings_network_kai)) },
       supportingContent = {
-        Text(kai.ifBlank { stringResource(R.string.settings_network_kai_none) } + ". " +
-          stringResource(R.string.settings_network_kai_desc))
+        Text(settingDescription(kai.ifBlank { stringResource(R.string.settings_network_kai_none) },
+          stringResource(R.string.settings_network_kai_desc)))
       },
       modifier = Modifier.clickable { kaiDialog = true },
     )

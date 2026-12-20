@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="retro_permission">Permita o acesso ao armazenamento compartilhado para inicializar o sistema Xbox.</string>
+  <string name="retro_downloading">Baixando arquivos do sistema Xbox…</string>
+  <string name="retro_download_progress">Baixando arquivos do sistema Xbox: %1$d%%</string>
+  <string name="retro_initializing">Inicializando o sistema Xbox…</string>
+  <string name="retro_init_failed">Falha na inicialização: %1$s</string>
+  <string name="retro_retry">Tentar novamente</string>
+  <string name="retro_gpu_failed">Não foi possível instalar o driver da GPU. O driver atual continuará em uso.</string>
+  <string name="retro_gpu_installed">Driver da GPU instalado.</string>
+</resources>

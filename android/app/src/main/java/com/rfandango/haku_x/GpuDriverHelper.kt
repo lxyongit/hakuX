@@ -32,7 +32,10 @@ object GpuDriverHelper {
 
   fun init(context: Context) {
     appContext = context.applicationContext
-    File(driverInstallDir).mkdirs()
+    val installed = File(driverInstallDir)
+    val previous = File(installed.parentFile, installed.name + ".previous")
+    if (!installed.exists() && previous.isDirectory) previous.renameTo(installed)
+    installed.mkdirs()
     File(driverStorageDir).mkdirs()
   }
 
@@ -125,6 +128,9 @@ object GpuDriverHelper {
    * whole (a package that fails to unpack leaves the driver in use as it was).
    */
   fun useDriver(driverZip: File): Boolean {
+    val metadata = readMetadata(driverZip) ?: return false
+    val library = metadata.libraryName?.takeIf { it.isNotBlank() } ?: return false
+    if (metadata.minApi > Build.VERSION.SDK_INT || !hasEntry(driverZip, library)) return false
     val installDir = File(driverInstallDir)
     val newDir = File(installDir.parentFile, installDir.name + ".new")
     newDir.deleteRecursively()
@@ -147,19 +153,45 @@ object GpuDriverHelper {
           }
         }
       }
+      if (!File(newDir, library).isFile || File(newDir, library).length() == 0L) {
+        throw IOException("Driver library is missing or empty")
+      }
+      // Normalize metadata for packages whose descriptor lives in a subfolder or has another name.
+      File(newDir, META_JSON).writeText(JSONObject().apply {
+        put("name", metadata.name)
+        put("description", metadata.description)
+        put("author", metadata.author)
+        put("vendor", metadata.vendor)
+        put("driverVersion", metadata.driverVersion)
+        put("packageVersion", metadata.packageVersion)
+        put("libraryName", library)
+        put("minApi", metadata.minApi)
+      }.toString())
       File(newDir, PACKAGE_MARKER).writeText(driverZip.name)
     } catch (e: Exception) {
       Log.e(TAG, "Failed to extract driver", e)
       newDir.deleteRecursively()
       return false
     }
-    installDir.deleteRecursively()
-    if (!newDir.renameTo(installDir)) {
-      Log.e(TAG, "Failed to move the driver into place")
+    val previousDir = File(installDir.parentFile, installDir.name + ".previous")
+    if (previousDir.exists() && !previousDir.deleteRecursively()) {
       newDir.deleteRecursively()
-      installDir.mkdirs()
       return false
     }
+    val hadPrevious = installDir.exists()
+    if (hadPrevious && !installDir.renameTo(previousDir)) {
+      newDir.deleteRecursively()
+      return false
+    }
+    if (!newDir.renameTo(installDir)) {
+      Log.e(TAG, "Failed to move the driver into place; restoring the previous driver")
+      if (hadPrevious && !previousDir.renameTo(installDir)) {
+        Log.e(TAG, "Previous driver is retained in ${previousDir.absolutePath}")
+      }
+      newDir.deleteRecursively()
+      return false
+    }
+    previousDir.deleteRecursively()
     return true
   }
 

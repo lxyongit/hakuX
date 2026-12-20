@@ -60,6 +60,7 @@ import org.libsdl.app.SDLActivity
  * through SDL3.
  */
 class NativeCoreActivity : SDLActivity(), InputManager.InputDeviceListener {
+  private var nativeReady = false
   private var discArg = ""
   private var onScreenController: OnScreenController? = null
   private var fpsView: TextView? = null
@@ -84,7 +85,7 @@ class NativeCoreActivity : SDLActivity(), InputManager.InputDeviceListener {
       linesWantedSince = 0L
       val s = nativeGetFrameStats()
       if (fpsOn && s != null && s.size >= 3) {
-        var text = "FPS: %.0f  |  %.1fms avg  /  %.1fms last".format(s[0], s[1], s[2])
+        var text = getString(R.string.fps_overlay_format, s[0], s[1], s[2])
         if (s[1] > 0f && s[2] > 2f * s[1]) {
           text += " *" /* the last frame took over twice the average */
         }
@@ -253,6 +254,8 @@ class NativeCoreActivity : SDLActivity(), InputManager.InputDeviceListener {
     args += "video=%x".format(settings.videoFlags())
     args += "avpack=${settings.avPack}"
     args += "lang=${settings.xboxLanguage()}"
+    val region = getSharedPreferences(AppPrefs.NAME, Context.MODE_PRIVATE).getInt("console_region", 0)
+    if (region in setOf(1, 2, 4)) args += "region=$region"
     /* The console's clock (the phone's time, or as set in the settings) and
      * the phone's time zone. */
     AppPrefs(this).clockOffset?.let { args += "clock=$it" }
@@ -313,6 +316,13 @@ class NativeCoreActivity : SDLActivity(), InputManager.InputDeviceListener {
       else -> "started"
     })
     super.onCreate(savedInstanceState)
+    // SDL shows its loading error dialog and returns when a library is missing
+    // or incompatible. Do not call any core JNI or install polling callbacks then.
+    if (SDLActivity.mBrokenLibraries) {
+      Log.e(TAG, "Native libraries failed to load; keeping SDL's error dialog visible")
+      return
+    }
+    nativeReady = true
     if (AppPrefs(this).networkMode == AppPrefs.NET_LAN) {
       multicastLock = Network.multicastLock(this)
     }
@@ -343,6 +353,7 @@ class NativeCoreActivity : SDLActivity(), InputManager.InputDeviceListener {
   private var nativePaused: Boolean? = null
 
   private fun syncPause() {
+    if (!nativeReady) return
     val want = activityPaused || menuDialogs > 0
     if (nativePaused != want) {
       nativePaused = want
@@ -431,6 +442,7 @@ class NativeCoreActivity : SDLActivity(), InputManager.InputDeviceListener {
 
   override fun onResume() {
     super.onResume()
+    if (!nativeReady) return
     activityPaused = false
     syncPause() /* where it stopped (onPause), unless the menu is open */
     hideSystemBars()
@@ -496,7 +508,9 @@ class NativeCoreActivity : SDLActivity(), InputManager.InputDeviceListener {
     fpsHandler.removeCallbacks(fatalRunnable)
     fpsHandler.removeCallbacks(rumbleRunnable)
     loadingDialog?.dismiss()
-    (getSystemService(Context.INPUT_SERVICE) as InputManager).unregisterInputDeviceListener(this)
+    if (nativeReady) {
+      (getSystemService(Context.INPUT_SERVICE) as InputManager).unregisterInputDeviceListener(this)
+    }
     multicastLock?.release()
     super.onDestroy()
   }
@@ -557,7 +571,7 @@ class NativeCoreActivity : SDLActivity(), InputManager.InputDeviceListener {
   private fun setupFpsOverlay() {
     val fps = TextView(this).apply {
       id = View.generateViewId()
-      text = "FPS: --"
+      text = getString(R.string.fps_overlay_waiting)
       setTextColor(Color.WHITE)
       setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f)
       typeface = Typeface.MONOSPACE
@@ -801,7 +815,7 @@ class NativeCoreActivity : SDLActivity(), InputManager.InputDeviceListener {
         PlayerSlot.DEVICE -> dev ?: getString(R.string.controllers_not_connected, s.name)
         else -> dev?.let { getString(R.string.controllers_auto_is, it) } ?: getString(R.string.controllers_auto)
       }
-      getString(R.string.controllers_player, p + 1) + ": " + what
+      getString(R.string.controllers_player_assignment, getString(R.string.controllers_player, p + 1), what)
     }
     showMenuDialog(
       AlertDialog.Builder(this)
@@ -990,6 +1004,10 @@ class NativeCoreActivity : SDLActivity(), InputManager.InputDeviceListener {
 
   /* Back opens the menu instead of leaving the game; while editing, it cancels the edit. */
   private fun onBack() {
+    if (!nativeReady) {
+      finish()
+      return
+    }
     if (editorBar != null) {
       onScreenController?.reloadLayout()
       closeEditor()
@@ -1045,6 +1063,7 @@ class NativeCoreActivity : SDLActivity(), InputManager.InputDeviceListener {
   override fun onInputDeviceChanged(deviceId: Int) = onControllersChanged()
 
   private fun onControllersChanged() {
+    if (!nativeReady) return
     router?.reassign()
     syncPads()
     updateControllerVisibility()

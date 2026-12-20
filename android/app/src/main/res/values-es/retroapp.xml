@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="retro_permission">Permite el acceso al almacenamiento compartido para inicializar el sistema Xbox.</string>
+  <string name="retro_downloading">Descargando archivos del sistema Xbox…</string>
+  <string name="retro_download_progress">Descargando archivos del sistema Xbox: %1$d %%</string>
+  <string name="retro_initializing">Inicializando el sistema Xbox…</string>
+  <string name="retro_init_failed">Error de inicialización: %1$s</string>
+  <string name="retro_retry">Reintentar</string>
+  <string name="retro_gpu_failed">No se pudo instalar el controlador de GPU. Se seguirá usando el actual.</string>
+  <string name="retro_gpu_installed">Controlador de GPU instalado.</string>
+</resources>

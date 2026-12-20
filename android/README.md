@@ -4,12 +4,44 @@ The app (this directory) builds no native code itself: it packs the native
 core's libraries from `app/src/main/jniLibs`. Build the core first, copy its
 libraries in, then build the APK.
 
+## One-command release build
+
+From the repository root:
+
+```sh
+./build_apk.sh
+```
+
+From this `android` directory, use `../build_apk.sh`. The script prepares fixed
+dependency versions under `build/native-deps`, builds the native `hakuxcore`
+target, copies the libraries, then runs `./gradlew :app:assembleRelease` here.
+Subsequent runs reuse downloaded dependencies and incremental build outputs.
+Build logs are saved under `build/logs`.
+
+To also install the signed release while preserving app data:
+
+```sh
+./build_apk.sh --install --serial <adb-device-serial>
+```
+
+`--jobs N` controls native compilation parallelism (default 4). The existing
+`android/key.properties` provides release signing. `NC_DEPS` and
+`NATIVE_BUILD_DIR` override dependency and native output directories; a custom
+dependency directory must be managed by this script. No checksum commands are
+used.
+
+`./gradlew assembleRelease` alone does not compile the emulator core. The app's
+`verifyNativeLibraries` task stops the build if `libSDL3.so` or `libhakuxcore.so`
+is missing or empty in `app/src/main/jniLibs/arm64-v8a`. If native loading fails
+on the device, the activity keeps SDL's error dialog visible without calling
+the unavailable JNI methods.
+
 ## Toolchain
 
 - Android SDK 36, Build Tools 36.1.0
 - NDK 29.0.14206865
 - CMake 3.20 or later, Ninja
-- JDK 21
+- JDK 17
 
 ## Sources
 
@@ -55,6 +87,11 @@ cd android
 `app-libs.sh` copies the core, SDL3 and adrenotools' hook libraries into
 `app/src/main/jniLibs`, stripped. Run it again after each core build: the
 APK packs whatever is there.
+
+On macOS, `app-libs.sh` detects the NDK at
+`$HOME/Library/Android/sdk/ndk/29.0.14206865` and uses its Darwin tools. Set
+`ANDROID_NDK` explicitly if your NDK is elsewhere. `ANDROID_NDK_HOME` and
+the SDK variables `ANDROID_SDK_ROOT` / `ANDROID_HOME` are also supported.
 
 A release build (`assembleRelease`) is signed with the keystore that
 `key.properties` names (`storeFile`, `storePassword`, `keyAlias`,

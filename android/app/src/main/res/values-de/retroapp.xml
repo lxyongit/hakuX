@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="retro_permission">Erlaube den Zugriff auf den gemeinsamen Speicher, um das Xbox-System zu initialisieren.</string>
+  <string name="retro_downloading">Xbox-Systemdateien werden heruntergeladen…</string>
+  <string name="retro_download_progress">Xbox-Systemdateien werden heruntergeladen: %1$d %%</string>
+  <string name="retro_initializing">Xbox-System wird initialisiert…</string>
+  <string name="retro_init_failed">Initialisierung fehlgeschlagen: %1$s</string>
+  <string name="retro_retry">Erneut versuchen</string>
+  <string name="retro_gpu_failed">Der GPU-Treiber konnte nicht installiert werden. Der aktuelle Treiber wird weiterhin verwendet.</string>
+  <string name="retro_gpu_installed">GPU-Treiber installiert.</string>
+</resources>

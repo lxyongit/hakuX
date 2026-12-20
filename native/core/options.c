@@ -61,6 +61,9 @@ bool nc_option(NcOptions *o, const char *arg)
                      : !strcmp(v, "scart")  ? NC_AV_PACK_SCART
                      : !strcmp(v, "vga")    ? NC_AV_PACK_VGA
                                             : NC_AV_PACK_HDTV;
+    } else if ((v = value(arg, "region="))) {
+        nc_kernel_set_region(atoi(v));
+        nc_log("hakuX-app", "console region %s", v);
     } else if ((v = value(arg, "lang="))) {
         nc_kernel_set_language(atoi(v));
         nc_log("hakuX-app", "console language %s", v);

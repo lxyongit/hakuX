@@ -1,6 +1,8 @@
 package com.rfandango.haku_x.overlay
 
 import android.content.Context
+import androidx.annotation.StringRes
+import com.rfandango.haku_x.R
 import org.json.JSONObject
 import java.io.File
 
@@ -8,23 +10,23 @@ import java.io.File
 enum class ControlKind { FACE, GEM, PILL, STICK, DPAD, TRIGGER, CLICK, MENU }
 
 /** The on-screen controller's controls, laid out like the original Xbox controller (the "Duke"). */
-enum class ControlId(val kind: ControlKind, val label: String, val title: String) {
-  A(ControlKind.FACE, "A", "A button"),
-  B(ControlKind.FACE, "B", "B button"),
-  X(ControlKind.FACE, "X", "X button"),
-  Y(ControlKind.FACE, "Y", "Y button"),
-  WHITE(ControlKind.GEM, "", "White button"),
-  BLACK(ControlKind.GEM, "", "Black button"),
-  BACK(ControlKind.PILL, "BACK", "Back"),
-  START(ControlKind.PILL, "START", "Start"),
-  LEFT_TRIGGER(ControlKind.TRIGGER, "L", "Left trigger"),
-  RIGHT_TRIGGER(ControlKind.TRIGGER, "R", "Right trigger"),
-  LEFT_STICK(ControlKind.STICK, "", "Left stick"),
-  RIGHT_STICK(ControlKind.STICK, "", "Right stick"),
-  LEFT_STICK_CLICK(ControlKind.CLICK, "LS", "Left stick click"),
-  RIGHT_STICK_CLICK(ControlKind.CLICK, "RS", "Right stick click"),
-  DPAD(ControlKind.DPAD, "", "D-pad"),
-  MENU(ControlKind.MENU, "", "Menu"),
+enum class ControlId(val kind: ControlKind, val label: String, @get:StringRes val titleRes: Int) {
+  A(ControlKind.FACE, "A", R.string.overlay_control_a),
+  B(ControlKind.FACE, "B", R.string.overlay_control_b),
+  X(ControlKind.FACE, "X", R.string.overlay_control_x),
+  Y(ControlKind.FACE, "Y", R.string.overlay_control_y),
+  WHITE(ControlKind.GEM, "", R.string.xinput_white),
+  BLACK(ControlKind.GEM, "", R.string.xinput_black),
+  BACK(ControlKind.PILL, "BACK", R.string.xinput_back),
+  START(ControlKind.PILL, "START", R.string.xinput_start),
+  LEFT_TRIGGER(ControlKind.TRIGGER, "L", R.string.xinput_lt),
+  RIGHT_TRIGGER(ControlKind.TRIGGER, "R", R.string.xinput_rt),
+  LEFT_STICK(ControlKind.STICK, "", R.string.overlay_control_left_stick),
+  RIGHT_STICK(ControlKind.STICK, "", R.string.overlay_control_right_stick),
+  LEFT_STICK_CLICK(ControlKind.CLICK, "LS", R.string.xinput_lthumb),
+  RIGHT_STICK_CLICK(ControlKind.CLICK, "RS", R.string.xinput_rthumb),
+  DPAD(ControlKind.DPAD, "", R.string.overlay_control_dpad),
+  MENU(ControlKind.MENU, "", R.string.overlay_control_menu),
 }
 
 /**
